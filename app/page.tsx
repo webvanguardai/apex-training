@@ -1,27 +1,23 @@
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
-import Stats from './components/Stats'
-import About from './components/About'
+import Ticker from './components/Ticker'
+import Method from './components/Method'
 import Services from './components/Services'
-import Transformations from './components/Transformations'
-import Locations from './components/Locations'
-import Booking from './components/Booking'
+import Results from './components/Results'
+import Book from './components/Book'
 import Footer from './components/Footer'
-import WhatsAppButton from './components/WhatsAppButton'
 
 export default function Home() {
   return (
-    <main>
+    <main className="bg-[#0A0A0A]">
       <Navbar />
       <Hero />
-      <Stats />
-      <About />
+      <Ticker />
+      <Method />
       <Services />
-      <Transformations />
-      <Locations />
-      <Booking />
+      <Results />
+      <Book />
       <Footer />
-      <WhatsAppButton />
     </main>
   )
 }

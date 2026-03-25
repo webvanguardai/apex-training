@@ -1,148 +1,138 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
+import Image from 'next/image'
 
 export default function Hero() {
-  const heroRef = useRef<HTMLElement>(null)
+  const headlineRef = useRef<HTMLHeadingElement>(null)
 
   useEffect(() => {
-    const hero = heroRef.current
-    if (!hero) return
-
-    const handleMouseMove = (e: MouseEvent) => {
-      const rect = hero.getBoundingClientRect()
-      const x = ((e.clientX - rect.left) / rect.width) * 100
-      const y = ((e.clientY - rect.top) / rect.height) * 100
-      hero.style.setProperty('--mouse-x', `${x}%`)
-      hero.style.setProperty('--mouse-y', `${y}%`)
-    }
-
-    hero.addEventListener('mousemove', handleMouseMove)
-    return () => hero.removeEventListener('mousemove', handleMouseMove)
+    const el = headlineRef.current
+    if (!el) return
+    el.style.opacity = '0'
+    el.style.transform = 'translateY(40px)'
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        el.style.transition = 'opacity 0.9s ease, transform 0.9s ease'
+        el.style.opacity = '1'
+        el.style.transform = 'translateY(0)'
+      })
+    })
   }, [])
 
   return (
-    <section
-      ref={heroRef}
-      id="hero"
-      className="relative min-h-screen flex flex-col justify-center overflow-hidden bg-[#0A0A0A] noise-overlay"
-      style={{
-        background: `
-          radial-gradient(ellipse at var(--mouse-x, 50%) var(--mouse-y, 40%), rgba(212,175,107,0.04) 0%, transparent 60%),
-          radial-gradient(ellipse at 20% 80%, rgba(212,175,107,0.03) 0%, transparent 50%),
-          #0A0A0A
-        `,
-      }}
-    >
-      {/* Background grid */}
-      <div
-        className="absolute inset-0 opacity-[0.03]"
-        style={{
-          backgroundImage: `
-            linear-gradient(rgba(212,175,107,0.5) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(212,175,107,0.5) 1px, transparent 1px)
-          `,
-          backgroundSize: '80px 80px',
-        }}
-      />
-
-      {/* Decorative elements */}
-      <div className="absolute top-1/4 right-0 w-px h-48 bg-gradient-to-b from-transparent via-[#D4AF6B]/30 to-transparent" />
-      <div className="absolute bottom-1/3 left-0 w-px h-64 bg-gradient-to-b from-transparent via-[#D4AF6B]/20 to-transparent" />
-      <div className="absolute top-20 right-20 w-32 h-32 border border-[#D4AF6B]/08 rotate-45 hidden lg:block" />
-      <div className="absolute bottom-32 left-16 w-16 h-16 border border-[#D4AF6B]/10 rotate-12 hidden lg:block" />
-
-      {/* Vertical text */}
-      <div className="absolute right-8 top-1/2 -translate-y-1/2 hidden xl:flex flex-col items-center gap-4 opacity-30">
-        <div className="w-px h-24 bg-gradient-to-b from-transparent to-[#D4AF6B]" />
-        <span
-          className="text-[#D4AF6B] text-[10px] font-heading tracking-[0.3em] uppercase"
-          style={{ writingMode: 'vertical-rl', textOrientation: 'mixed' }}
-        >
-          Dubai Marina • Est. 2014
-        </span>
-        <div className="w-px h-24 bg-gradient-to-t from-transparent to-[#D4AF6B]" />
+    <section className="relative min-h-screen bg-[#0A0A0A] flex flex-col overflow-hidden">
+      {/* Trainer image — editorial BW, right side */}
+      <div className="absolute right-0 top-0 h-full w-[45%] md:w-[40%] hidden md:block">
+        <Image
+          src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&q=80"
+          alt="Alex Carter — Elite Performance Coach"
+          fill
+          priority
+          className="object-cover object-top"
+          style={{ filter: 'grayscale(100%) contrast(1.2)', opacity: 0.6 }}
+        />
+        {/* Gradient fade to left */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0A0A0A] via-[#0A0A0A]/40 to-transparent" />
       </div>
 
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 py-32 relative z-10">
-        {/* Eyebrow */}
-        <div className="flex items-center gap-4 mb-8">
-          <div className="w-8 h-px bg-[#D4AF6B]" />
-          <span className="text-[#D4AF6B] text-xs font-heading tracking-[0.3em] uppercase">
-            Elite Personal Training Dubai
-          </span>
+      {/* Mobile image - background */}
+      <div className="absolute inset-0 md:hidden">
+        <Image
+          src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&q=80"
+          alt="Alex Carter — Elite Performance Coach"
+          fill
+          priority
+          className="object-cover object-top"
+          style={{ filter: 'grayscale(100%) contrast(1.2)', opacity: 0.25 }}
+        />
+      </div>
+
+      {/* Content */}
+      <div className="relative z-10 flex flex-col justify-between min-h-screen px-6 md:px-12 lg:px-16 pt-32 pb-16">
+        {/* Main headline — crops off edge deliberately */}
+        <div className="flex-1 flex flex-col justify-center">
+          {/* Accent line */}
+          <div className="flex items-center gap-3 mb-6">
+            <div className="w-8 h-px bg-[#D4AF6B]" />
+            <span className="text-[#D4AF6B] text-xs tracking-[0.3em] uppercase font-medium">
+              Dubai · Est. 2014
+            </span>
+          </div>
+
+          {/* The massive headline */}
+          <h1
+            ref={headlineRef}
+            className="font-display text-[clamp(80px,14vw,180px)] leading-[0.88] text-[#F5F5F5] tracking-wide max-w-[70%] md:max-w-[55%]"
+            style={{ lineHeight: '0.88' }}
+          >
+            YOUR<br />
+            BODY<br />
+            IS THE<br />
+            <span className="text-[#D4AF6B]">PROJECT.</span>
+          </h1>
+
+          {/* Subline */}
+          <p className="mt-8 text-[#F5F5F5]/50 text-sm md:text-base tracking-widest uppercase max-w-sm leading-relaxed">
+            Elite personal training in Dubai.<br />
+            No excuses. No shortcuts. Just results.
+          </p>
+
+          {/* CTA */}
+          <div className="mt-10 flex items-center gap-6">
+            <a
+              href="#book"
+              className="btn-apex bg-[#D4AF6B] inline-flex px-8 py-4 text-sm font-semibold tracking-widest uppercase"
+            >
+              <span className="text-[#0A0A0A]">Start Now</span>
+            </a>
+            <a
+              href="#method"
+              className="text-[#F5F5F5]/50 text-sm tracking-widest uppercase hover:text-[#F5F5F5] transition-colors"
+            >
+              See the system →
+            </a>
+          </div>
         </div>
 
-        {/* Main headline */}
-        <h1 className="font-heading font-bold text-5xl md:text-7xl lg:text-8xl leading-[0.92] tracking-tight mb-8 max-w-4xl">
-          <span className="block text-[#F8F8F8]">Your body is</span>
-          <span className="block text-[#F8F8F8]">the project.</span>
-          <span className="block mt-2" style={{
-            background: 'linear-gradient(135deg, #D4AF6B 0%, #F0D090 50%, #B8933F 100%)',
-            WebkitBackgroundClip: 'text',
-            WebkitTextFillColor: 'transparent',
-            backgroundClip: 'text',
-          }}>
-            Results are
-          </span>
-          <span className="block" style={{
-            background: 'linear-gradient(135deg, #D4AF6B 0%, #F0D090 50%, #B8933F 100%)',
-            WebkitBackgroundClip: 'text',
-            WebkitTextFillColor: 'transparent',
-            backgroundClip: 'text',
-          }}>
-            the deadline.
-          </span>
-        </h1>
-
-        {/* Sub headline */}
-        <p className="text-[#888] text-lg md:text-xl font-body font-light max-w-xl leading-relaxed mb-12">
-          Dubai&apos;s most results-driven personal training. Science-backed programs for ambitious people who don&apos;t settle for average.
-        </p>
-
-        {/* CTAs */}
-        <div className="flex flex-col sm:flex-row gap-4 mb-16">
-          <a
-            href="#booking"
-            className="btn-gold group inline-flex items-center justify-center gap-3 px-8 py-4 bg-[#D4AF6B] text-[#0A0A0A] font-heading font-bold text-sm tracking-[0.15em] uppercase hover:bg-[#E8CC8A] transition-all duration-300 pulse-gold"
-          >
-            <span>Book Free Session</span>
-            <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-            </svg>
-          </a>
-          <a
-            href="#transformations"
-            className="btn-gold inline-flex items-center justify-center gap-3 px-8 py-4 border border-[#F8F8F8]/20 text-[#F8F8F8] font-heading font-semibold text-sm tracking-[0.15em] uppercase hover:border-[#D4AF6B]/50 hover:text-[#D4AF6B] transition-all duration-300"
-          >
-            See Transformations
-          </a>
-        </div>
-
-        {/* Trust bar */}
-        <div className="flex flex-wrap items-center gap-6 pt-8 border-t border-[#D4AF6B]/15">
-          {[
-            { icon: '👥', text: '500+ Clients' },
-            { icon: '📅', text: '10 Years' },
-            { icon: '📍', text: 'Dubai Marina' },
-            { icon: '🏅', text: 'Certified NASM' },
-          ].map((item, i) => (
-            <div key={i} className="flex items-center gap-2">
-              <span className="text-sm">{item.icon}</span>
-              <span className="text-[#888] text-sm font-body">{item.text}</span>
-              {i < 3 && <span className="ml-6 hidden sm:block text-[#D4AF6B]/30 text-xs">·</span>}
-            </div>
-          ))}
+        {/* Bottom stats row — integrated into hero, not a separate strip */}
+        <div className="flex flex-col md:flex-row gap-8 md:gap-0 md:divide-x md:divide-white/10 pt-12 border-t border-white/10">
+          <div className="md:pr-12">
+            <div className="font-display text-5xl md:text-6xl text-[#F5F5F5]">500+</div>
+            <div className="text-xs text-[#F5F5F5]/40 tracking-widest uppercase mt-1">Clients Transformed</div>
+          </div>
+          <div className="md:px-12">
+            <div className="font-display text-5xl md:text-6xl text-[#F5F5F5]">10</div>
+            <div className="text-xs text-[#F5F5F5]/40 tracking-widest uppercase mt-1">Years Elite Coaching</div>
+          </div>
+          <div className="md:pl-12">
+            <div className="font-display text-5xl md:text-6xl text-[#D4AF6B]">12</div>
+            <div className="text-xs text-[#F5F5F5]/40 tracking-widest uppercase mt-1">Week Transformation Cycle</div>
+          </div>
         </div>
       </div>
 
       {/* Scroll indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-40 animate-bounce">
-        <span className="text-[#888] text-[10px] font-heading tracking-[0.3em] uppercase">Scroll</span>
-        <svg className="w-4 h-4 text-[#D4AF6B]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-        </svg>
+      <div className="absolute bottom-8 right-8 md:right-12 hidden md:flex flex-col items-center gap-2">
+        <div className="w-px h-12 bg-[#F5F5F5]/20 relative overflow-hidden">
+          <div
+            className="absolute top-0 left-0 w-full bg-[#D4AF6B]"
+            style={{
+              height: '40%',
+              animation: 'scrollIndicator 2s ease-in-out infinite',
+            }}
+          />
+        </div>
+        <span className="text-[#F5F5F5]/30 text-[10px] tracking-widest uppercase rotate-90 origin-center translate-y-6">Scroll</span>
       </div>
+
+      <style jsx>{`
+        @keyframes scrollIndicator {
+          0% { transform: translateY(-100%); opacity: 0; }
+          30% { opacity: 1; }
+          100% { transform: translateY(300%); opacity: 0; }
+        }
+      `}</style>
     </section>
   )
 }
