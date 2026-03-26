@@ -79,7 +79,7 @@ export default function Book() {
         <p className="mt-12 text-[#F5F5F5]/20 text-xs tracking-widest uppercase">
           Or message directly:{' '}
           <a
-            href="https://wa.me/971500000000"
+            href="https://wa.me/971585324519"
             target="_blank"
             rel="noopener noreferrer"
             className="text-[#F5F5F5]/40 hover:text-[#D4AF6B] transition-colors duration-300"
